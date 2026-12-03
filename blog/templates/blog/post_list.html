@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Django Kelompok</title>
+</head>
+<body>
+    <h1>Daftar Postingan Blog</h1>
+    <hr>
+    {% for post in posts %}
+        <div>
+            <h2>{{ post.title }}</h2>
+            <p>{{ post.text }}</p>
+            <small>Ditulis oleh: {{ post.author }} | {{ post.created_date }}</small>
+        </div>
+        <hr>
+    {% empty %}
+        <p>Belum ada postingan.</p>
+    {% endfor %}
+</body>
+</html>
