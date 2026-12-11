@@ -1,6 +1,17 @@
 {% extends 'blog/base.html' %}
 
 {% block content %}
+<<<<<<< HEAD
+    {% for post in posts %}
+        <article class="post">
+            <h2><a href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a></h2>
+            <p>Published: {{ post.published_date }}</p>
+            <p>{{ post.text|linebreaksbr }}</p>
+            <a href="{% url 'post_detail' pk=post.pk %}">Comments: {{ post.comments.count }}</a>
+        </article>
+    {% endfor %}
+{% endblock %}
+=======
 <div class="hero-section text-center p-5 mb-4 bg-light border-bottom">
     <div class="container">
         <h1 class="display-4">Selamat Datang di Blog PTI</h1>
@@ -36,3 +47,4 @@
     </div>
 </div>
 {% endblock %}
+>>>>>>> 4481dc479c561b3b35411854b4ba44ce2c7c6ac5

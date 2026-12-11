@@ -1,6 +1,15 @@
 {% extends 'blog/base.html' %}
 
 {% block content %}
+<<<<<<< HEAD
+    <h2>New / Edit Post</h2>
+    <form method="POST" class="post-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="save btn btn-secondary">Save</button>
+    </form>
+{% endblock %}
+=======
 <div class="container mt-5">
     <div class="col-lg-8 mx-auto">
         {{ form.media }}
@@ -13,3 +22,4 @@
     </div>
 </div>
 {% endblock %}
+>>>>>>> 4481dc479c561b3b35411854b4ba44ce2c7c6ac5
