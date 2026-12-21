@@ -1,47 +1,39 @@
-<<<<<<< HEAD
-=======
-
->>>>>>> 4481dc479c561b3b35411854b4ba44ce2c7c6ac5
 {% extends 'blog/base.html' %}
 
 {% block content %}
-    <article class="post">
-        {% if post.published_date %}
-<<<<<<< HEAD
-            <time class="date">{{ post.published_date }}</time>
-        {% endif %}
-        {% if user.is_authenticated %}
-            <a class="btn btn-secondary" href="{% url 'post_edit' pk=post.pk %}">Edit</a>
-        {% endif %}
-        <h2>{{ post.title }}</h2>
-        <p>{{ post.text|linebreaksbr }}</p>
-    </article>
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <h1 class="display-5">{{ post.title }}</h1>
+            <p class="text-muted">
+                Oleh: {{ post.author }}{% if post.published_date %} | Dipublikasi: {{ post.published_date }}{% endif %}
+                {% if user.is_authenticated %}
+                    <a class="btn btn-outline-secondary btn-sm ms-2" href="{% url 'post_edit' pk=post.pk %}">Edit</a>
+                {% endif %}
+            </p>
 
-    <hr>
-    <a class="btn btn-secondary" role="button" href="{% url 'add_comment_to_post' pk=post.pk %}">Add comment</a>
-    {% for comment in post.comments.all %}
-        <div class="comment">
-            <div class="date">{{ comment.created_date }}</div>
-            <strong>{{ comment.author }}</strong>
-            <p>{{ comment.text|linebreaks }}</p>
+            {% if post.header_image %}
+                <img src="{{ post.header_image.url }}" class="img-fluid rounded mb-4" alt="{{ post.title }}" />
+            {% endif %}
+
+            <div class="post-content">{{ post.text|safe }}</div>
+
+            <hr class="my-5" />
+            <a class="btn btn-secondary" role="button" href="{% url 'add_comment_to_post' pk=post.pk %}">Add comment</a>
+            <hr class="my-5" />
+
+            {% for comment in post.comments.all %}
+                <div class="card bg-light mb-3">
+                    <div class="card-body">
+                        <div class="text-muted small">{{ comment.created_date }}</div>
+                        <strong>{{ comment.author }}</strong>
+                        <p class="mb-0">{{ comment.text|linebreaks }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No comments here yet :(</p>
+            {% endfor %}
         </div>
-    {% empty %}
-        <p>No comments here yet :(</p>
-    {% endfor %}
-=======
-            <time class="date">
-                {{ post.published_date }}
-            </time>
-        {% endif %}
-
-        <h2>{{ post.title }}</h2>
-
-{% if user.is_authenticated %}
-    <a href="{% url 'post_edit' pk=post.pk %}" class="btn btn-secondary">
-        Edit Post
-    </a>
-{% endif %}
-        <p>{{ post.text|linebreaksbr }}</p>
-    </article>
->>>>>>> 4481dc479c561b3b35411854b4ba44ce2c7c6ac5
+    </div>
+</div>
 {% endblock %}
