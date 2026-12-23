@@ -108,6 +108,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Redirect URL setelah berhasil login (Modul 9)
 LOGIN_REDIRECT_URL = '/'
 
+modul-10
 # Konfigurasi untuk file media yang diunggah pengguna (Modul 10)
+
+ main
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
